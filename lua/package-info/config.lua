@@ -35,6 +35,10 @@ local M = {
         hide_up_to_date = false,
         hide_unstable_versions = false,
         timeout = 3000,
+        proxy = {
+            http = nil,  -- e.g., "http://proxy.company.com:8080"
+            https = nil, -- e.g., "http://proxy.company.com:8080"
+        },
     },
 }
 

@@ -36,8 +36,14 @@ return function(props)
         cwd = string.sub(file_path, 1, -13)
     end
 
+    local proxy_url = vim.g.package_info_proxy or vim.NIL
+
     vim.fn.jobstart(props.command, {
         cwd = cwd,
+        env = vim.tbl_extend("force", vim.uv.os_environ(), {
+            https_proxy = proxy_url,
+            http_proxy = proxy_url,
+        }),
         on_exit = function(_, exit_code)
             if exit_code ~= 0 and not props.ignore_error then
                 on_error()
